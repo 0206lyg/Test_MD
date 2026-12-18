@@ -11,6 +11,7 @@ From the repository root (default `~/MD`), run `sbatch setup_cpu.sbatch` once af
 | Command | Calculation |
 |---|---|
 | `sbatch run_wow_sema.sbatch` | DCM extraction from a PLGA W₁/O/W₂ particle with 10 inner water droplets and 20 semaglutide molecules. |
+| `sbatch --array=0-1 run_stage1.sbatch pair` | [Stage 1](STAGE1.md) runs semaglutide in AA TIP3P and Hybrid TIP3P/WT4 as separate CPU jobs. The second finisher compares speed, Rg, DSSP helicity and C18 exposure and folding. |
 | `sbatch run_single_sema.sbatch` | One semaglutide molecule in explicit water with 0.150 M added NaCl. Default production is 1 ns. Coordinates and parameter provenance are in `cases/single_sema/NOTICE.txt`. |
 | `sbatch run_binary.sbatch DMSO` | Water mixed with DMSO, DMF, acetone or acetonitrile. The job prepares the mixture and measures its spatial composition. |
 | `sbatch prepare_poc.sbatch cases/poc_lawsone_dmso.json` | Generate the PLGA/lawsone inputs from the case specification. Run once per input composition. |
